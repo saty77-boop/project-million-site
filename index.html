@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Million — Desk v3</title>
+  <meta name="description" content="Auto-fetch trade briefs from a URL + local fallback.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📊</span>
+      <div class="titles">
+        <h1>Project Million</h1>
+        <p>AI Investment Banker — Desk v3</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="themeToggle" class="ghost">Theme</button>
+      <button id="exportBtn" class="ghost">Export</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Brief Source</h2>
+      <div class="settingsRow">
+        <label>Brief URL (GitHub raw / CDN / Cloudflare Worker)
+          <input id="briefUrl" placeholder="https://.../daily_brief.json">
+        </label>
+        <button id="saveSource" class="primary">Save</button>
+        <button id="refresh" class="ghost">Refresh</button>
+      </div>
+      <div class="hint">The app auto-fetches this URL on load. Your settings are saved locally.</div>
+    </section>
+
+    <section class="card">
+      <h2>Market Mood</h2>
+      <div class="moodRow">
+        <span id="moodBadge" class="badge">Neutral</span>
+        <span id="moodText">—</span>
+        <span class="asof" id="asOf">—</span>
+      </div>
+      <div class="settingsRow">
+        <label>Account Size (USD) <input id="acctSize" type="number" step="100" value="15000"></label>
+        <label>Risk per Trade (%) <input id="riskPct" type="number" step="0.1" value="1.0"></label>
+        <label>Max Positions <input id="maxPositions" type="number" step="1" value="8"></label>
+        <button id="saveSettings" class="primary">Save</button>
+      </div>
+    </section>
+
+    <section class="card wide">
+      <h2>Daily Trade Tickets (IBKR-Ready)</h2>
+      <div id="ticketsEmpty" class="empty">Load or fetch a brief to see tickets.</div>
+      <div id="ticketsList" class="table"></div>
+    </section>
+
+    <section class="card">
+      <h2>Exit / Risk Alerts</h2>
+      <div id="alertsEmpty" class="empty">No alerts yet.</div>
+      <div id="alertsList" class="table"></div>
+    </section>
+
+    <section class="card">
+      <h2>Open Positions</h2>
+      <div id="posEmpty" class="empty">No open positions.</div>
+      <div id="posList" class="table"></div>
+    </section>
+
+    <section class="card wide">
+      <h2>Equity Curve</h2>
+      <canvas id="eqChart" height="200"></canvas>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>© Project Million — Desk v3 | Local-only app (fetches JSON from your URL)</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
